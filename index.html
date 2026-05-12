@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Finance CV Builder South Africa | ATS-Friendly Accounting CVs</title>
-    <meta name="description" content="Build a professional, ATS-friendly finance and accounting CV for the South African job market. Tailor your CV for Financial Accountant, Bookkeeper, AP/AR, Payroll, and related roles." />
+    <title>Digital Marketing & Ecommerce CV Builder | ATS-Friendly CVs</title>
+    <meta name="description" content="Build a professional, ATS-friendly CV for Junior Digital Marketing Manager, Ecommerce Marketing Assistant, Paid Media, CRM, SEO, and digital growth roles." />
     <meta name="author" content="Thato Letshedi" />
-    <meta name="application-name" content="Finance CV Builder" />
+    <meta name="application-name" content="Digital Marketing CV Builder" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -75,223 +75,381 @@
 <script type="text/babel">
 const { useMemo, useState, useEffect } = React;
 
-const STORAGE_KEY = 'finance-cv-builder:data:v2';
+const STORAGE_KEY = 'digital-marketing-cv-builder:data:v1';
 const BRAND_NAME = 'Thato Letshedi';
 const BRAND_SITE = 'https://thatoletshedi.vercel.app/';
 
 const supportedRoles = [
-  'Financial Accountant',
-  'Junior Accountant',
-  'Accountant',
-  'Assistant Accountant',
-  'Bookkeeper',
-  'Finance Clerk',
-  'Accounts Payable Clerk',
-  'Accounts Receivable Clerk',
-  'Debtors Clerk',
-  'Creditors Clerk',
-  'Billing Administrator',
-  'Management Accountant',
-  'Payroll Administrator',
-  'Audit Assistant',
-  'Finance Intern'
+  'Junior Digital Marketing Manager',
+  'Digital Marketing & Ecommerce Assistant',
+  'Ecommerce Marketing Coordinator',
+  'Paid Media & CRM Marketing Assistant',
+  'Ecommerce Marketing Assistant',
+  'Digital Marketing Coordinator',
+  'Paid Media Assistant',
+  'CRM Marketing Assistant',
+  'Ecommerce Growth Assistant'
 ];
 
-const financeKeywords = [
-  'Financial reporting', 'Reconciliations', 'Accounts payable', 'Accounts receivable', 'Invoicing',
-  'Journals', 'General ledger', 'Cashbook', 'VAT', 'Payroll support', 'Creditors', 'Debtors',
-  'Month-end reporting', 'Compliance', 'Audit support', 'Budgeting support', 'Data capturing',
-  'Spreadsheet reporting', 'Financial statements'
-];
-
-const roleBulletSuggestions = {
-  'Financial Accountant': [
-    'Prepared month-end reconciliation schedules and supported timely reporting packs.',
-    'Reviewed ledger entries for completeness and accuracy before reporting deadlines.',
-    'Supported audit requests with reconciled schedules and complete supporting documents.'
-  ],
-  'Junior Accountant': [
-    'Processed journals, invoice records, and supporting documentation with high attention to detail.',
-    'Assisted with account reconciliations and followed up on reconciling items.',
-    'Maintained organised financial records to support month-end and audit preparation.'
-  ],
-  'Bookkeeper': [
-    'Maintained day-to-day bookkeeping records including invoice capture and payment tracking.',
-    'Performed supplier and customer reconciliations and resolved discrepancies promptly.',
-    'Updated cashbook and prepared transaction summaries for reporting review.'
-  ],
-  'Accounts Payable Clerk': [
-    'Captured supplier invoices and verified supporting documents for AP processing.',
-    'Prepared creditor reconciliations and escalated discrepancies before payment runs.',
-    'Supported payment cycle administration and maintained accurate AP records.'
-  ],
-  'Accounts Receivable Clerk': [
-    'Generated invoices and allocated customer receipts accurately in debtor accounts.',
-    'Monitored outstanding balances and supported debtor follow-up activities.',
-    'Prepared AR aging updates and reconciliations for management review.'
-  ],
-  'Payroll Administrator': [
-    'Supported payroll data preparation and validated input accuracy before payroll processing.',
-    'Maintained payroll records and compliance documentation for reporting periods.',
-    'Assisted with payroll reconciliations and query resolution with internal stakeholders.'
-  ]
+const skillGroups = {
+  paidMedia: {
+    title: 'Paid Media',
+    skills: ['Google Ads', 'Meta Ads', 'PPC Campaigns', 'Keyword Research', 'Audience Targeting', 'Campaign Optimisation', 'Budget Allocation', 'ROI Tracking']
+  },
+  ecommerce: {
+    title: 'Ecommerce',
+    skills: ['Shopify / Ecommerce Store Management', 'Product Launch Support', 'Collection Planning', 'Website Theme Updates', 'Conversion Rate Optimisation', 'Online Store Merchandising', 'Marketplace Coordination']
+  },
+  crm: {
+    title: 'CRM & Automation',
+    skills: ['Klaviyo', 'Email Marketing', 'WhatsApp Campaigns', 'A/B Testing', 'Automated Flows', 'Customer Segmentation', 'Customer Retention']
+  },
+  seoContent: {
+    title: 'SEO & Content',
+    skills: ['SEO Best Practices', 'SGE Best Practices', 'Blog Proofreading', 'Content Planning', 'Product Copy', 'Search Intent Research']
+  },
+  creativeTools: {
+    title: 'Creative & Analytics Tools',
+    skills: ['Canva', 'Visual Asset Editing', 'Asset Library Management', 'Photoshoot Assistance', 'Google Analytics', 'Meta Business Suite', 'Google Search Console', 'Excel / Google Sheets']
+  },
+  softSkills: {
+    title: 'Soft Skills',
+    skills: ['Organisation', 'Analytical Thinking', 'Multitasking', 'Communication', 'Attention to Detail', 'Trend Awareness', 'Agency Coordination']
+  }
 };
 
+const recommendedKeywords = [
+  'Digital marketing', 'Ecommerce', 'Google Ads', 'Meta Ads', 'PPC', 'SEO', 'SGE', 'Klaviyo',
+  'Email marketing', 'WhatsApp campaigns', 'A/B testing', 'CRM', 'Automation flows', 'Website traffic',
+  'Conversion optimisation', 'Campaign performance', 'ROI', 'Audience targeting', 'Keyword research',
+  'Visual assets', 'Marketplace coordination', 'Customer behaviour', 'Reporting', 'Canva'
+];
+
+const experienceSuggestions = [
+  'Assisted in planning and monitoring Google Ads and Meta campaigns to support ecommerce sales growth.',
+  'Conducted keyword research and audience targeting to improve campaign relevance and traffic quality.',
+  'Supported website updates for seasonal campaigns, product launches, and promotional activity.',
+  'Assisted with email and WhatsApp campaign setup, including A/B testing and customer segmentation.',
+  'Organised and maintained digital asset libraries for campaign, ecommerce, and marketplace use.',
+  'Tracked campaign performance metrics and supported monthly reporting on traffic, conversions, and customer behaviour.',
+  'Coordinated visual assets and campaign requirements with agencies, marketplaces, and internal teams.',
+  'Supported SEO improvements by reviewing content, metadata, keywords, and search visibility opportunities.',
+  'Used Canva to edit visual assets for ecommerce, paid media, email, and social campaigns.',
+  'Assisted on ecommerce photoshoots and ensured assets were prepared for online use.'
+];
+
+const summarySuggestions = [
+  'Digital marketing and ecommerce professional with experience supporting paid media campaigns, online store updates, CRM campaigns, content coordination, and performance reporting.',
+  'Junior digital marketing candidate skilled in Google Ads, Meta Ads, SEO, email marketing, Canva, website traffic analysis, and conversion optimisation.',
+  'Ecommerce-focused marketing assistant able to support product launches, promotional campaigns, visual asset coordination, customer engagement, and monthly performance reporting.',
+  'Campaign support professional with strengths in audience targeting, keyword research, CRM automation, agency coordination, and data-driven ecommerce recommendations.'
+];
+
+const courseExamples = ['Digital Marketing', 'Ecommerce', 'Marketing Management', 'Business Management', 'Information Technology', 'Communications', 'Graphic Design', 'Data Analytics'];
+
+const certificationSuggestions = [
+  'Google Ads Search Certification',
+  'Google Analytics Certification',
+  'Meta Blueprint Certification',
+  'HubSpot Email Marketing',
+  'Klaviyo Product Certificate',
+  'SEO Fundamentals',
+  'Digital Marketing Certificate',
+  'Ecommerce Marketing Certificate',
+  'Canva Design School Certificate'
+];
+
+const projectSuggestions = [
+  'Meta Ads campaign for a fashion or lifestyle brand',
+  'Google Ads keyword campaign',
+  'Ecommerce product launch campaign',
+  'Email marketing flow',
+  'WhatsApp promotional campaign',
+  'SEO blog/content optimisation',
+  'Shopify website update',
+  'Monthly marketing performance report',
+  'Social media content calendar'
+];
+
+const projectBulletSuggestions = [
+  'Planned and structured a Meta Ads campaign targeting youth fashion audiences.',
+  'Created campaign visuals and copy for social, email, and WhatsApp promotion.',
+  'Researched keywords and search intent to support Google Ads and SEO strategy.',
+  'Analysed campaign performance using traffic, click-through rate, conversion rate, and engagement metrics.',
+  'Recommended product focus areas based on campaign performance and customer behaviour.'
+];
+
+const toolSuggestions = [
+  'Google Ads', 'Meta Ads Manager', 'Meta Business Suite', 'Google Analytics', 'Google Search Console',
+  'Klaviyo', 'Mailchimp', 'Shopify', 'WooCommerce', 'Canva', 'CapCut', 'Adobe Photoshop',
+  'Excel', 'Google Sheets', 'WhatsApp Business', 'Notion', 'Trello', 'Asana'
+];
+
 const howItWorks = [
-  { title: 'Choose A Template', detail: 'Select a professional finance CV template with ATS-friendly structure and formatting.' },
-  { title: 'Fill In Your Details', detail: 'Add your profile, experience, education, and qualifications section by section.' },
-  { title: 'Tailor For Finance Roles', detail: 'Apply role-based wording and keywords for accounting, AP/AR, bookkeeping, payroll, and reporting jobs.' },
-  { title: 'Download And Apply', detail: 'Export your CV as a clean PDF and apply confidently to recruiter and employer listings.' }
+  { title: 'Position Your Profile', detail: 'Create a focused summary for junior digital marketing, ecommerce, paid media, CRM, or growth support roles.' },
+  { title: 'Build Role Evidence', detail: 'Add campaign, ecommerce, SEO, CRM, creative, and reporting experience with guided bullet suggestions.' },
+  { title: 'Optimise Keywords', detail: 'Use ATS keywords aligned to paid media, ecommerce growth, website traffic, automation, analytics, and ROI.' },
+  { title: 'Download And Apply', detail: 'Export a clean, ATS-friendly CV suitable for GALXBOY and similar fashion or ecommerce companies.' }
 ];
 
 const platformBenefits = [
-  'ATS-friendly formatting for recruiter systems',
-  'Finance-focused wording for summaries and experience',
-  'Professional templates designed for accounting job applications',
-  'Easy editing with guided section flow',
-  'Recruiter-ready layouts for clean presentation',
-  'Downloadable PDF output suitable for online applications'
+  'Digital marketing and ecommerce wording throughout',
+  'Paid media, CRM, SEO, content, and reporting skill prompts',
+  'Campaign and project sections for stronger portfolio evidence',
+  'ATS-friendly structure for recruiter and hiring manager review',
+  'Role optimisation for Junior Digital Marketing Manager applications',
+  'PDF output with a clean professional CV layout'
 ];
 
 const templateCards = [
-  { name: 'Professional', desc: 'Balanced layout for Financial Accountant and Junior Accountant applications.' },
-  { name: 'Corporate', desc: 'Structured style for finance operations, reporting, and audit support roles.' },
-  { name: 'Minimal', desc: 'Clean text-first layout optimized for ATS scanning and PDF submissions.' },
-  { name: 'Black-And-White', desc: 'Print-ready format with clear hierarchy for formal recruitment processes.' }
+  { name: 'Professional', desc: 'Balanced layout for Junior Digital Marketing Manager and Ecommerce Coordinator applications.' },
+  { name: 'Growth', desc: 'Clear structure for paid media, conversion optimisation, reporting, and ecommerce performance roles.' },
+  { name: 'Campaign', desc: 'Project-forward layout for showcasing marketing campaigns, launches, and CRM flows.' },
+  { name: 'Minimal', desc: 'Text-first ATS-friendly format for online applications and recruiter systems.' }
 ];
 
 const featureCards = [
-  'Guided CV creation flow',
-  'Section-by-section editing',
-  'AI support for summaries and bullet points',
-  'Role-based suggestions',
-  'Keyword optimization hints',
-  'ATS score indicator',
-  'Download as PDF',
-  'Mobile responsive experience'
+  'Guided marketing CV creation flow',
+  'Live CV preview',
+  'Role-specific optimisation button',
+  'Suggested marketing bullet points',
+  'Grouped digital skills',
+  'Campaign projects section',
+  'ATS keyword guidance',
+  'Download as PDF'
 ];
 
 const faqItems = [
   {
     q: 'Is this CV builder ATS-friendly?',
-    a: 'Yes. The structure, labels, and content flow are built to support ATS readability and recruiter review.'
+    a: 'Yes. The preview uses clear headings, readable text, and recruiter-friendly section ordering.'
   },
   {
-    q: 'Can I use it for accounting jobs?',
-    a: 'Yes. It is specifically designed for finance and accounting roles, including AP/AR, bookkeeping, payroll, and reporting positions.'
+    q: 'Can I use it for GALXBOY or fashion ecommerce roles?',
+    a: 'Yes. The prompts focus on ecommerce growth, paid media, CRM, SEO, visual assets, reporting, and agency coordination.'
   },
   {
     q: 'Can I download my CV as PDF?',
-    a: 'Yes. You can export your CV as a clean PDF suitable for online applications and email submissions.'
+    a: 'Yes. The existing PDF export flow is preserved.'
   },
   {
     q: 'Does it help with professional summaries?',
-    a: 'Yes. You can generate a finance-focused summary and tailor it to specific job titles.'
-  },
-  {
-    q: 'Can I edit my CV later?',
-    a: 'Yes. Your draft can be saved in your browser so you can continue editing later.'
-  },
-  {
-    q: 'Is it suitable for entry-level and experienced candidates?',
-    a: 'Yes. The builder supports finance interns, junior candidates, and mid-level finance professionals.'
+    a: 'Yes. You can insert summary suggestions or optimise your CV for a Junior Digital Marketing Manager role.'
   }
 ];
 
 const testimonials = [
   {
-    title: 'Designed For Serious Job Seekers',
-    quote: 'The structure helps users present finance experience clearly, with less guesswork on wording and formatting.'
+    title: 'Built For Ecommerce Roles',
+    quote: 'The structure helps candidates explain campaign support, online store updates, CRM activity, and performance reporting clearly.'
   },
   {
-    title: 'Built For Recruiter-Ready CVs',
-    quote: 'The role-focused prompts help users position reconciliations, reporting, and month-end support effectively.'
+    title: 'Designed For Recruiter Review',
+    quote: 'The CV preview keeps the final document clean, direct, and easy to scan.'
   },
   {
-    title: 'Simple, Fast, Professional',
-    quote: 'A practical tool for producing clean CVs that are easy to review and suitable for applications across South Africa.'
+    title: 'Practical Marketing Guidance',
+    quote: 'The prompts help turn everyday support tasks into relevant evidence for digital marketing and ecommerce applications.'
   }
 ];
+
+const defaultSummary = 'Digital marketing and ecommerce professional with experience supporting paid media campaigns, online store updates, CRM campaigns, content coordination, and performance reporting. Skilled in Google Ads, Meta Ads, SEO, email marketing, Canva, website traffic analysis, and conversion optimisation. Strong ability to support ecommerce growth through campaign execution, visual asset coordination, customer behaviour insights, and data-driven recommendations.';
 
 const defaultCvData = {
   personal: {
     name: '',
+    title: 'Junior Digital Marketing Manager',
     email: '',
     phone: '',
     location: '',
     linkedin: '',
-    targetRole: 'Financial Accountant',
-    summary: ''
+    portfolio: '',
+    website: '',
+    summary: defaultSummary
   },
-  experience: [],
   skills: {
-    accounting: [],
-    systems: [],
-    compliance: []
+    paidMedia: ['Google Ads and Meta campaign support', 'PPC campaign monitoring and optimisation', 'Keyword research and audience targeting'],
+    ecommerce: ['Ecommerce website updates and product launch support', 'Conversion Rate Optimisation'],
+    crm: ['Email and WhatsApp campaign planning', 'A/B testing and automated marketing flows'],
+    seoContent: ['SEO and SGE best practices'],
+    creativeTools: ['Canva visual asset editing', 'Campaign reporting and customer behaviour analysis'],
+    softSkills: ['Agency and marketplace coordination', 'Organisation', 'Analytical Thinking']
   },
-  education: []
+  experience: [
+    {
+      jobTitle: 'Digital Marketing & Ecommerce Assistant',
+      company: 'Example Fashion / Ecommerce Brand',
+      location: 'Johannesburg, South Africa',
+      startDate: 'Jan 2025',
+      endDate: '',
+      current: true,
+      description: [
+        'Assisted in building and monitoring paid media campaigns across Google Ads and Meta Ads.',
+        'Supported ecommerce website updates for seasonal trends, promotions, and product launches.',
+        'Conducted keyword research and refined audience targeting to improve campaign performance.',
+        'Planned and supported email and WhatsApp campaigns to improve customer engagement and conversions.',
+        'Analysed campaign performance metrics including traffic, CTR, conversion rate, engagement, and ROI.',
+        'Coordinated visual assets for agencies, marketplaces, online platforms, and internal campaign needs.',
+        'Assisted with blog proofreading, visual editing, and ecommerce photoshoot preparation.',
+        'Identified digital marketing opportunities based on customer behaviour, website trends, and market gaps.'
+      ]
+    }
+  ],
+  education: [
+    { qualification: 'Digital Marketing Certificate', institution: 'Example Institution', year: '2025', courses: 'Digital Marketing, Ecommerce, SEO, Campaign Analytics' }
+  ],
+  certifications: ['Google Ads Search Certification', 'Google Analytics Certification', 'SEO Fundamentals'],
+  projects: [
+    {
+      name: 'Ecommerce Product Launch Campaign',
+      platform: 'Meta Ads, Email Marketing, Shopify',
+      objective: 'Support awareness, traffic, and conversions for a seasonal product launch.',
+      actions: [
+        'Created campaign visuals and copy for social, email, and WhatsApp promotion.',
+        'Researched keywords and search intent to support Google Ads and SEO strategy.',
+        'Analysed campaign performance using traffic, click-through rate, conversion rate, and engagement metrics.'
+      ],
+      results: 'Recommended product focus areas based on campaign performance and customer behaviour.',
+      tools: 'Meta Ads Manager, Canva, Google Analytics, Shopify'
+    }
+  ],
+  tools: ['Google Ads', 'Meta Ads Manager', 'Meta Business Suite', 'Google Analytics', 'Google Search Console', 'Klaviyo', 'Shopify', 'Canva', 'Excel', 'Google Sheets', 'WhatsApp Business'],
+  references: {
+    mode: 'request',
+    entries: []
+  }
 };
 
-const generateFinanceSummary = (targetRole) => {
-  return `Detail-oriented finance professional targeting ${targetRole} opportunities, with practical experience in reconciliations, reporting support, record accuracy, and month-end administration. Skilled in accounts payable and receivable workflows, invoicing, data capturing, and spreadsheet-based reporting. Committed to compliance, clear documentation, and reliable financial operations support.`;
+const createEmptyExperience = () => ({
+  jobTitle: '',
+  company: '',
+  location: '',
+  startDate: '',
+  endDate: '',
+  current: false,
+  description: ['']
+});
+
+const createEmptyEducation = () => ({
+  qualification: '',
+  institution: '',
+  year: '',
+  courses: ''
+});
+
+const createEmptyProject = () => ({
+  name: '',
+  platform: '',
+  objective: '',
+  actions: [''],
+  results: '',
+  tools: ''
+});
+
+const createEmptyReference = () => ({
+  name: '',
+  position: '',
+  company: '',
+  contact: ''
+});
+
+const generateMarketingSummary = (title) => {
+  return `Digital marketing and ecommerce professional targeting ${title || 'Junior Digital Marketing Manager'} roles, with experience supporting paid media campaigns, ecommerce website updates, CRM campaigns, content coordination, and campaign reporting. Skilled in Google Ads, Meta Ads, SEO, SGE best practices, email and WhatsApp marketing, Canva, website traffic analysis, and conversion optimisation. Able to coordinate visual assets, support agencies and marketplaces, and turn customer behaviour insights into practical ecommerce growth recommendations.`;
 };
+
+const getAllSelectedSkills = (skills) => Object.values(skills).flat();
 
 const calculateKeywordCoverage = (cvData) => {
   const fullText = [
     cvData.personal.summary,
-    cvData.personal.targetRole,
-    ...cvData.experience.flatMap((exp) => [exp.role, exp.company, ...exp.bullets]),
-    ...cvData.skills.accounting,
-    ...cvData.skills.systems,
-    ...cvData.skills.compliance
+    cvData.personal.title,
+    ...getAllSelectedSkills(cvData.skills),
+    ...cvData.experience.flatMap((exp) => [exp.jobTitle, exp.company, exp.location, ...(exp.description || [])]),
+    ...cvData.education.flatMap((edu) => [edu.qualification, edu.institution, edu.courses]),
+    ...cvData.certifications,
+    ...cvData.projects.flatMap((project) => [project.name, project.platform, project.objective, ...(project.actions || []), project.results, project.tools]),
+    ...cvData.tools
   ].join(' ').toLowerCase();
 
-  const matched = financeKeywords.filter((kw) => fullText.includes(kw.toLowerCase()));
-  const score = Math.min(100, Math.round((matched.length / financeKeywords.length) * 100));
-
+  const matched = recommendedKeywords.filter((kw) => fullText.includes(kw.toLowerCase()));
+  const score = Math.min(100, Math.round((matched.length / recommendedKeywords.length) * 100));
   return { score, matched };
 };
 
-const FormInput = ({ label, value, onChange, placeholder, type = 'text' }) => (
+const uniqueList = (items) => Array.from(new Set(items.filter(Boolean)));
+
+const FormInput = ({ label, value, onChange, placeholder, type = 'text', helper }) => (
   <div className="mb-4">
     <label className="block text-sm font-semibold text-ink-700 mb-1.5">{label}</label>
     <input
       type={type}
-      value={value}
+      value={value || ''}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       className="input-field"
     />
+    {helper && <p className="text-xs text-ink-500 mt-1">{helper}</p>}
   </div>
 );
 
-const SkillCategory = ({ title, skills, onAddSkill, onRemoveSkill }) => {
-  const [input, setInput] = useState('');
+const TextArea = ({ label, value, onChange, placeholder, rows = 4, helper }) => (
+  <div className="mb-4">
+    <label className="block text-sm font-semibold text-ink-700 mb-1.5">{label}</label>
+    <textarea
+      rows={rows}
+      className="input-field"
+      value={value || ''}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+    />
+    {helper && <p className="text-xs text-ink-500 mt-1">{helper}</p>}
+  </div>
+);
 
+const TagButton = ({ active, children, onClick }) => (
+  <button
+    type="button"
+    className={`text-xs md:text-sm px-3 py-1.5 rounded-full border transition ${active ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-700 border-line hover:bg-brand-50'}`}
+    onClick={onClick}
+  >
+    {children}
+  </button>
+);
+
+const SkillCategory = ({ categoryKey, group, selected, onToggle, onAddCustom }) => {
+  const [input, setInput] = useState('');
   const add = () => {
     const trimmed = input.trim();
     if (!trimmed) return;
-    onAddSkill(trimmed);
+    onAddCustom(categoryKey, trimmed);
     setInput('');
   };
 
   return (
-    <div className="mb-5">
-      <h4 className="font-semibold text-ink-900 mb-2">{title}</h4>
+    <div className="border border-line rounded-xl p-4 bg-panel">
+      <h3 className="font-semibold text-ink-900 mb-2">{group.title}</h3>
       <div className="flex flex-wrap gap-2 mb-3">
-        {skills.map((s, i) => (
-          <span key={`${s}-${i}`} className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-100 text-ink-900 text-sm">
-            {s}
-            <button type="button" onClick={() => onRemoveSkill(s)} className="text-ink-500 hover:text-ink-900">×</button>
-          </span>
+        {group.skills.map((skill) => (
+          <TagButton key={skill} active={selected.includes(skill)} onClick={() => onToggle(categoryKey, skill)}>
+            {skill}
+          </TagButton>
         ))}
       </div>
-      <div className="flex gap-2">
+      {selected.filter((skill) => !group.skills.includes(skill)).length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-3">
+          {selected.filter((skill) => !group.skills.includes(skill)).map((skill) => (
+            <TagButton key={skill} active onClick={() => onToggle(categoryKey, skill)}>
+              {skill} ×
+            </TagButton>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-col sm:flex-row gap-2">
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && add()}
-          placeholder={`Add ${title.toLowerCase()}...`}
+          placeholder={`Add custom ${group.title.toLowerCase()} skill`}
           className="input-field"
         />
         <button type="button" className="btn-secondary px-4 rounded-lg font-semibold" onClick={add}>Add</button>
@@ -300,75 +458,209 @@ const SkillCategory = ({ title, skills, onAddSkill, onRemoveSkill }) => {
   );
 };
 
-const CVPreview = ({ data, isPreview = true }) => {
-  const { personal, experience, skills, education } = data;
+const ListEditor = ({ label, items, onChange, placeholder, suggestions = [], buttonLabel = 'Insert Suggested Points' }) => {
+  const updateItem = (index, value) => {
+    const next = [...items];
+    next[index] = value;
+    onChange(next);
+  };
+
+  const removeItem = (index) => {
+    const next = items.filter((_, i) => i !== index);
+    onChange(next.length ? next : ['']);
+  };
+
+  const insertSuggestions = () => {
+    onChange(uniqueList([...items.filter(Boolean), ...suggestions]));
+  };
 
   return (
-    <div className={`cv-print ${isPreview ? '' : ''} font-sans`}>
+    <div className="mb-4">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
+        <label className="block text-sm font-semibold text-ink-700">{label}</label>
+        {suggestions.length > 0 && (
+          <button type="button" className="text-sm text-brand-700 font-semibold" onClick={insertSuggestions}>{buttonLabel}</button>
+        )}
+      </div>
+      {items.map((item, index) => (
+        <div key={index} className="flex flex-col sm:flex-row gap-2 mb-2">
+          <textarea
+            className="input-field"
+            rows="2"
+            value={item || ''}
+            onChange={(e) => updateItem(index, e.target.value)}
+            placeholder={placeholder}
+          />
+          <button type="button" className="text-red-700 text-sm self-start sm:self-center" onClick={() => removeItem(index)}>Remove</button>
+        </div>
+      ))}
+      <button type="button" className="text-sm text-brand-700 font-semibold" onClick={() => onChange([...items, ''])}>
+        Add Bullet
+      </button>
+    </div>
+  );
+};
+
+const SimpleTagEditor = ({ title, items, suggestions, onChange, placeholder }) => {
+  const [input, setInput] = useState('');
+  const add = (value) => {
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    onChange(uniqueList([...items, trimmed]));
+    setInput('');
+  };
+
+  return (
+    <div>
+      <h3 className="font-semibold text-ink-900 mb-2">{title}</h3>
+      <div className="flex flex-wrap gap-2 mb-3">
+        {items.map((item) => (
+          <span key={item} className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-100 text-ink-900 text-sm">
+            {item}
+            <button type="button" onClick={() => onChange(items.filter((i) => i !== item))} className="text-ink-500 hover:text-ink-900">×</button>
+          </span>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2 mb-3">
+        {suggestions.map((item) => (
+          <TagButton key={item} active={items.includes(item)} onClick={() => items.includes(item) ? onChange(items.filter((i) => i !== item)) : add(item)}>
+            {item}
+          </TagButton>
+        ))}
+      </div>
+      <div className="flex flex-col sm:flex-row gap-2">
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && add(input)}
+          placeholder={placeholder}
+          className="input-field"
+        />
+        <button type="button" className="btn-secondary px-4 rounded-lg font-semibold" onClick={() => add(input)}>Add</button>
+      </div>
+    </div>
+  );
+};
+
+const CVSection = ({ title, children, className = 'p-6 border-b border-gray-200' }) => (
+  <section className={`${className} cv-section`}>
+    <h2 className="text-xs font-bold tracking-wide uppercase text-gray-800 mb-2">{title}</h2>
+    {children}
+  </section>
+);
+
+const CVPreview = ({ data }) => {
+  const { personal, experience, skills, education, certifications, projects, tools, references } = data;
+  const contact = [personal.email, personal.phone, personal.location, personal.linkedin, personal.portfolio, personal.website].filter(Boolean).join(' | ');
+
+  return (
+    <div className="cv-print font-sans">
       <div className="p-6 border-b-2 border-gray-900">
         <h1 className="text-2xl font-bold text-gray-900">{personal.name || 'Candidate Name'}</h1>
-        <p className="text-base text-gray-700 mt-0.5">{personal.targetRole || 'Financial Accountant'}</p>
-        <p className="text-sm text-gray-600 mt-2">
-          {[personal.email, personal.phone, personal.location, personal.linkedin].filter(Boolean).join(' | ')}
-        </p>
+        {contact && <p className="text-sm text-gray-600 mt-2">{contact}</p>}
+        <p className="text-base text-gray-800 mt-2 font-semibold">{personal.title || 'Junior Digital Marketing Manager'}</p>
       </div>
 
       {personal.summary && (
-        <section className="p-6 border-b border-gray-200 cv-section">
-          <h2 className="text-xs font-bold tracking-wide uppercase text-gray-800 mb-2">Professional Summary</h2>
+        <CVSection title="Professional Summary">
           <p className="text-sm leading-relaxed text-gray-700">{personal.summary}</p>
-        </section>
+        </CVSection>
       )}
 
-      {(skills.accounting.length || skills.systems.length || skills.compliance.length) > 0 && (
-        <section className="p-6 border-b border-gray-200 cv-section">
-          <h2 className="text-xs font-bold tracking-wide uppercase text-gray-800 mb-2">Core Competencies</h2>
+      {getAllSelectedSkills(skills).length > 0 && (
+        <CVSection title="Key Skills">
           <div className="text-sm text-gray-700 space-y-1.5">
-            {skills.accounting.length > 0 && <p><span className="font-semibold">Accounting & Reporting:</span> {skills.accounting.join(', ')}</p>}
-            {skills.systems.length > 0 && <p><span className="font-semibold">Tools & Systems:</span> {skills.systems.join(', ')}</p>}
-            {skills.compliance.length > 0 && <p><span className="font-semibold">Compliance & Controls:</span> {skills.compliance.join(', ')}</p>}
+            {Object.entries(skillGroups).map(([key, group]) => (
+              skills[key]?.length > 0 && <p key={key}><span className="font-semibold">{group.title}:</span> {skills[key].join(', ')}</p>
+            ))}
           </div>
-        </section>
+        </CVSection>
       )}
 
       {experience.length > 0 && (
-        <section className="p-6 border-b border-gray-200 cv-section">
-          <h2 className="text-xs font-bold tracking-wide uppercase text-gray-800 mb-2">Professional Experience</h2>
+        <CVSection title="Work Experience">
           {experience.map((exp, i) => (
             <article key={i} className="mb-4 cv-entry">
-              <div className="flex justify-between gap-2">
+              <div className="flex justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-gray-900">{exp.role || 'Role'}</h3>
-                  <p className="text-gray-700 text-sm">{exp.company || 'Company'}</p>
+                  <h3 className="font-semibold text-gray-900">{exp.jobTitle || 'Job Title'}</h3>
+                  <p className="text-gray-700 text-sm">{[exp.company, exp.location].filter(Boolean).join(' | ') || 'Company'}</p>
                 </div>
-                <p className="text-xs text-gray-600">{exp.startDate || 'Start'} - {exp.endDate || 'End'}</p>
+                <p className="text-xs text-gray-600 text-right">{exp.startDate || 'Start'} - {exp.current ? 'Present' : (exp.endDate || 'End')}</p>
               </div>
               <ul className="mt-2 space-y-1">
-                {exp.bullets.filter(Boolean).map((b, bi) => (
+                {(exp.description || []).filter(Boolean).map((b, bi) => (
                   <li key={bi} className="text-sm text-gray-700 leading-relaxed pl-4 cv-bullet">• {b}</li>
                 ))}
               </ul>
             </article>
           ))}
-        </section>
+        </CVSection>
+      )}
+
+      {projects.length > 0 && (
+        <CVSection title="Projects / Campaigns">
+          {projects.map((project, i) => (
+            <article key={i} className="mb-4 cv-entry">
+              <div className="flex justify-between gap-3">
+                <h3 className="font-semibold text-gray-900">{project.name || 'Campaign Name'}</h3>
+                {project.platform && <p className="text-xs text-gray-600 text-right">{project.platform}</p>}
+              </div>
+              {project.objective && <p className="text-sm text-gray-700 mt-1"><span className="font-semibold">Objective:</span> {project.objective}</p>}
+              <ul className="mt-2 space-y-1">
+                {(project.actions || []).filter(Boolean).map((b, bi) => (
+                  <li key={bi} className="text-sm text-gray-700 leading-relaxed pl-4 cv-bullet">• {b}</li>
+                ))}
+              </ul>
+              {project.results && <p className="text-sm text-gray-700 mt-1"><span className="font-semibold">Result:</span> {project.results}</p>}
+              {project.tools && <p className="text-sm text-gray-700 mt-1"><span className="font-semibold">Tools:</span> {project.tools}</p>}
+            </article>
+          ))}
+        </CVSection>
       )}
 
       {education.length > 0 && (
-        <section className="p-6 cv-section">
-          <h2 className="text-xs font-bold tracking-wide uppercase text-gray-800 mb-2">Education</h2>
+        <CVSection title="Education">
           {education.map((edu, i) => (
             <article key={i} className="mb-3 cv-entry">
               <div className="flex justify-between gap-2">
                 <div>
                   <h3 className="font-semibold text-gray-900">{edu.qualification || 'Qualification'}</h3>
                   <p className="text-sm text-gray-700">{edu.institution || 'Institution'}</p>
+                  {edu.courses && <p className="text-sm text-gray-700 mt-1"><span className="font-semibold">Relevant Courses:</span> {edu.courses}</p>}
                 </div>
                 <p className="text-xs text-gray-600">{edu.year || 'Year'}</p>
               </div>
             </article>
           ))}
-        </section>
+        </CVSection>
       )}
+
+      {certifications.length > 0 && (
+        <CVSection title="Certifications">
+          <p className="text-sm text-gray-700">{certifications.join(' | ')}</p>
+        </CVSection>
+      )}
+
+      {tools.length > 0 && (
+        <CVSection title="Tools & Platforms">
+          <p className="text-sm text-gray-700">{tools.join(', ')}</p>
+        </CVSection>
+      )}
+
+      <CVSection title="References" className="p-6 cv-section">
+        {references.mode === 'details' && references.entries.some((ref) => ref.name || ref.contact) ? (
+          <div className="space-y-2">
+            {references.entries.filter((ref) => ref.name || ref.contact).map((ref, i) => (
+              <p key={i} className="text-sm text-gray-700">
+                {[ref.name, ref.position, ref.company, ref.contact].filter(Boolean).join(' | ')}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-gray-700">Available on request.</p>
+        )}
+      </CVSection>
     </div>
   );
 };
@@ -383,9 +675,9 @@ const HeroSection = ({ onStart, hasSavedProgress, onStartNew }) => (
             {BRAND_NAME}
           </a>
         </p>
-        <p className="text-sm uppercase tracking-wide font-semibold text-brand-700 mb-3">Finance CV Builder For South Africa</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-ink-900 leading-tight mb-4">Build A Professional Finance And Accounting CV That Recruiters Can Shortlist</h1>
-        <p className="text-ink-700 text-lg mb-6">Create an ATS-friendly CV tailored for Financial Accountant, Junior Accountant, AP/AR, Bookkeeper, Payroll, and related finance roles.</p>
+        <p className="text-sm uppercase tracking-wide font-semibold text-brand-700 mb-3">Digital Marketing & Ecommerce CV Builder</p>
+        <h1 className="font-serif text-4xl md:text-5xl text-ink-900 leading-tight mb-4">Build A Professional CV For Ecommerce Growth, Paid Media, CRM, And Campaign Roles</h1>
+        <p className="text-ink-700 text-lg mb-6">Create an ATS-friendly CV tailored for Junior Digital Marketing Manager, Ecommerce Marketing Assistant, Paid Media Assistant, CRM Marketing Assistant, and Digital Marketing Coordinator applications.</p>
         <div className="flex flex-wrap gap-3 mb-3">
           {hasSavedProgress ? (
             <>
@@ -394,22 +686,21 @@ const HeroSection = ({ onStart, hasSavedProgress, onStartNew }) => (
             </>
           ) : (
             <>
-              <button className="btn-primary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Build Your CV</button>
-              <button className="btn-secondary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Create Finance CV</button>
-              <button className="btn-secondary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Start For Free</button>
+              <button className="btn-primary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Build Your Marketing CV</button>
+              <button className="btn-secondary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Create Ecommerce CV</button>
             </>
           )}
         </div>
-        <p className="text-sm text-ink-500">No design skills required. Structured guidance for cleaner CVs and stronger finance applications.</p>
+        <p className="text-sm text-ink-500">Guided wording for campaign execution, ecommerce support, agency coordination, CRM, SEO, reporting, and ROI-focused applications.</p>
       </div>
       <div className="bg-panel border border-line rounded-xl p-6">
         <h3 className="font-semibold text-ink-900 mb-3">What You Get</h3>
         <ul className="space-y-2 text-sm text-ink-700">
-          <li>• ATS-friendly CV structure</li>
-          <li>• Finance role keyword prompts</li>
-          <li>• Professional summary helper</li>
-          <li>• Recruiter-ready PDF export</li>
-          <li>• South African market guidance</li>
+          <li>• ATS-friendly digital marketing CV structure</li>
+          <li>• Paid media, ecommerce, CRM, SEO, and reporting prompts</li>
+          <li>• Campaign project examples for stronger evidence</li>
+          <li>• Junior Digital Marketing Manager optimisation</li>
+          <li>• Clean recruiter-ready PDF export</li>
         </ul>
       </div>
     </div>
@@ -428,7 +719,7 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
   <main className="max-w-6xl mx-auto px-4 py-8 md:py-10">
     <HeroSection onStart={onStart} hasSavedProgress={hasSavedProgress} onStartNew={onStartNew} />
 
-    <InfoSection title="How It Works" subtitle="Complete your finance CV in four practical steps.">
+    <InfoSection title="How It Works" subtitle="Complete a focused ecommerce and digital marketing CV in four practical steps.">
       <div className="grid md:grid-cols-4 gap-4">
         {howItWorks.map((step, index) => (
           <div key={step.title} className="border border-line rounded-xl p-4 bg-white">
@@ -440,7 +731,7 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
       </div>
     </InfoSection>
 
-    <InfoSection title="Why This CV Builder" subtitle="Built to improve CV quality, clarity, and recruiter confidence.">
+    <InfoSection title="Why This CV Builder" subtitle="Built to help candidates present marketing support experience with clarity and confidence.">
       <div className="grid md:grid-cols-2 gap-3">
         {platformBenefits.map((item) => (
           <div key={item} className="border border-line rounded-lg p-3 text-sm text-ink-700 bg-panel">• {item}</div>
@@ -448,23 +739,23 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
       </div>
     </InfoSection>
 
-    <InfoSection title="Finance Roles We Support" subtitle="Role-focused guidance for common accounting and finance applications.">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+    <InfoSection title="Roles We Support" subtitle="Role-focused guidance for ecommerce, paid media, CRM, and digital coordination applications.">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
         {supportedRoles.map((role) => (
           <div key={role} className="text-sm px-3 py-2 rounded-lg border border-line bg-white">{role}</div>
         ))}
       </div>
     </InfoSection>
 
-    <InfoSection title="Skills And Keywords" subtitle="Suggested terms recruiters often look for in finance CVs.">
+    <InfoSection title="Recommended Keywords" subtitle="Suggested terms for Junior Digital Marketing Manager and ecommerce marketing applications.">
       <div className="flex flex-wrap gap-2">
-        {financeKeywords.map((kw) => (
+        {recommendedKeywords.map((kw) => (
           <span key={kw} className="px-3 py-1.5 rounded-full text-sm bg-brand-100 text-ink-900">{kw}</span>
         ))}
       </div>
     </InfoSection>
 
-    <InfoSection title="CV Templates" subtitle="Templates designed for professional finance and accounting applications.">
+    <InfoSection title="CV Templates" subtitle="Clean layouts for professional marketing and ecommerce applications.">
       <div className="grid md:grid-cols-4 gap-4">
         {templateCards.map((card) => (
           <div key={card.name} className="border border-line rounded-xl p-4 bg-white">
@@ -475,7 +766,7 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
       </div>
     </InfoSection>
 
-    <InfoSection title="Platform Features" subtitle="Everything needed to build and refine a finance-focused CV.">
+    <InfoSection title="Platform Features" subtitle="Everything needed to build and refine a targeted marketing CV.">
       <div className="grid md:grid-cols-2 gap-2.5">
         {featureCards.map((feature) => (
           <div key={feature} className="text-sm rounded-lg border border-line p-3 bg-white">• {feature}</div>
@@ -506,8 +797,8 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
     </InfoSection>
 
     <section className="section-shell p-7 md:p-9 mt-8 bg-brand-50 border-brand-100">
-      <h2 className="text-2xl md:text-3xl font-bold text-ink-900 mb-2">Build Your Finance And Accounting CV Today</h2>
-      <p className="text-ink-700 mb-5">Create a clean, recruiter-ready CV tailored for the South African finance job market.</p>
+      <h2 className="text-2xl md:text-3xl font-bold text-ink-900 mb-2">Build Your Digital Marketing And Ecommerce CV Today</h2>
+      <p className="text-ink-700 mb-5">Create a clean, recruiter-ready CV tailored for ecommerce growth, paid media, CRM, SEO, reporting, and campaign support roles.</p>
       <div className="flex flex-wrap gap-3">
         {hasSavedProgress ? (
           <>
@@ -515,25 +806,17 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
             <button className="btn-secondary px-5 py-3 rounded-lg font-semibold" onClick={onStartNew}>Start New CV</button>
           </>
         ) : (
-          <>
-            <button className="btn-primary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Start Building Now</button>
-            <button className="btn-secondary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Create Finance CV</button>
-          </>
+          <button className="btn-primary px-5 py-3 rounded-lg font-semibold" onClick={onStart}>Start Building Now</button>
         )}
       </div>
       <p className="text-xs text-ink-500 mt-3">Structured guidance. ATS-friendly format. Professional output.</p>
     </section>
 
     <footer className="pt-8 pb-2 text-sm text-ink-500 text-center">
-      Finance CV Builder | South Africa-focused CV creation for finance and accounting careers
+      Digital Marketing CV Builder | Ecommerce, paid media, CRM, SEO, and campaign-focused CV creation
       <p className="mt-2">
         Built by{' '}
-        <a
-          href={BRAND_SITE}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-brand-700 font-semibold hover:underline"
-        >
+        <a href={BRAND_SITE} target="_blank" rel="noopener noreferrer" className="text-brand-700 font-semibold hover:underline">
           {BRAND_NAME}
         </a>
       </p>
@@ -543,74 +826,81 @@ const LandingPage = ({ onStart, hasSavedProgress, onStartNew }) => (
 
 const Builder = ({ cvData, setCvData, onBack }) => {
   const [step, setStep] = useState(0);
-
-  const stepNames = ['Personal', 'Experience', 'Skills', 'Education', 'Review'];
-  const roleSuggestions = roleBulletSuggestions[cvData.personal.targetRole] || roleBulletSuggestions['Junior Accountant'];
-
+  const stepNames = ['Personal', 'Skills', 'Experience', 'Projects', 'Education', 'Tools', 'Review'];
   const keywordStatus = useMemo(() => calculateKeywordCoverage(cvData), [cvData]);
 
   const updatePersonal = (field, value) => {
     setCvData((prev) => ({ ...prev, personal: { ...prev.personal, [field]: value } }));
   };
 
-  const addExperience = () => {
-    setCvData((prev) => ({
-      ...prev,
-      experience: [...prev.experience, { company: '', role: '', startDate: '', endDate: '', bullets: [''] }]
-    }));
-  };
+  const updateSkills = (skills) => setCvData((prev) => ({ ...prev, skills }));
 
-  const updateExperience = (index, updated) => {
-    setCvData((prev) => {
-      const list = [...prev.experience];
-      list[index] = updated;
-      return { ...prev, experience: list };
+  const toggleSkill = (category, skill) => {
+    updateSkills({
+      ...cvData.skills,
+      [category]: cvData.skills[category].includes(skill)
+        ? cvData.skills[category].filter((s) => s !== skill)
+        : [...cvData.skills[category], skill]
     });
   };
 
-  const removeExperience = (index) => {
-    setCvData((prev) => ({ ...prev, experience: prev.experience.filter((_, i) => i !== index) }));
+  const addCustomSkill = (category, skill) => {
+    updateSkills({ ...cvData.skills, [category]: uniqueList([...cvData.skills[category], skill]) });
   };
 
-  const addEducation = () => {
-    setCvData((prev) => ({
-      ...prev,
-      education: [...prev.education, { qualification: '', institution: '', year: '' }]
-    }));
-  };
-
-  const updateEducation = (index, updated) => {
+  const updateArrayItem = (key, index, updated) => {
     setCvData((prev) => {
-      const list = [...prev.education];
+      const list = [...prev[key]];
       list[index] = updated;
-      return { ...prev, education: list };
+      return { ...prev, [key]: list };
     });
   };
 
-  const removeEducation = (index) => {
-    setCvData((prev) => ({ ...prev, education: prev.education.filter((_, i) => i !== index) }));
+  const removeArrayItem = (key, index) => {
+    setCvData((prev) => ({ ...prev, [key]: prev[key].filter((_, i) => i !== index) }));
   };
 
-  const addSkill = (cat, skill) => {
-    setCvData((prev) => ({ ...prev, skills: { ...prev.skills, [cat]: [...prev.skills[cat], skill] } }));
-  };
+  const optimiseForRole = () => {
+    const recommendedSkills = {
+      paidMedia: ['Google Ads', 'Meta Ads', 'PPC Campaigns', 'Keyword Research', 'Audience Targeting', 'Campaign Optimisation', 'Budget Allocation', 'ROI Tracking'],
+      ecommerce: ['Shopify / Ecommerce Store Management', 'Product Launch Support', 'Website Theme Updates', 'Conversion Rate Optimisation', 'Online Store Merchandising', 'Marketplace Coordination'],
+      crm: ['Klaviyo', 'Email Marketing', 'WhatsApp Campaigns', 'A/B Testing', 'Automated Flows', 'Customer Segmentation'],
+      seoContent: ['SEO Best Practices', 'SGE Best Practices', 'Blog Proofreading', 'Product Copy', 'Search Intent Research'],
+      creativeTools: ['Canva', 'Visual Asset Editing', 'Asset Library Management', 'Photoshoot Assistance', 'Google Analytics', 'Meta Business Suite', 'Google Search Console', 'Excel / Google Sheets'],
+      softSkills: ['Organisation', 'Analytical Thinking', 'Multitasking', 'Communication', 'Attention to Detail', 'Agency Coordination']
+    };
 
-  const removeSkill = (cat, skill) => {
-    setCvData((prev) => ({ ...prev, skills: { ...prev.skills, [cat]: prev.skills[cat].filter((s) => s !== skill) } }));
-  };
+    setCvData((prev) => {
+      const firstExperience = prev.experience[0] || createEmptyExperience();
+      const updatedExperience = prev.experience.length
+        ? [
+            {
+              ...firstExperience,
+              description: uniqueList([...(firstExperience.description || []).filter(Boolean), ...experienceSuggestions.slice(0, 6)])
+            },
+            ...prev.experience.slice(1)
+          ]
+        : [{ ...createEmptyExperience(), jobTitle: 'Digital Marketing & Ecommerce Assistant', description: experienceSuggestions.slice(0, 6) }];
 
-  const addFinanceSuggestions = (index) => {
-    const exp = cvData.experience[index];
-    const merged = [...exp.bullets.filter(Boolean), ...roleSuggestions].slice(0, 6);
-    updateExperience(index, { ...exp, bullets: merged });
+      return {
+        ...prev,
+        personal: {
+          ...prev.personal,
+          title: 'Junior Digital Marketing Manager',
+          summary: generateMarketingSummary('Junior Digital Marketing Manager')
+        },
+        skills: Object.fromEntries(Object.entries(recommendedSkills).map(([key, value]) => [key, uniqueList([...(prev.skills[key] || []), ...value])])),
+        experience: updatedExperience,
+        tools: uniqueList([...prev.tools, 'Google Ads', 'Meta Ads Manager', 'Meta Business Suite', 'Google Analytics', 'Google Search Console', 'Klaviyo', 'Shopify', 'Canva', 'Excel', 'Google Sheets', 'WhatsApp Business'])
+      };
+    });
   };
 
   const downloadPDF = () => {
     const element = document.getElementById('cv-print-area');
     const opts = {
-      // Microsoft Word default: 1 inch margins on A4
       margin: [25.4, 25.4, 25.4, 25.4],
-      filename: `${cvData.personal.name || 'Finance-CV'}.pdf`,
+      filename: `${cvData.personal.name || 'Digital-Marketing-CV'}.pdf`,
       image: { type: 'jpeg', quality: 0.92 },
       html2canvas: { scale: 1.25, useCORS: true },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
@@ -626,8 +916,8 @@ const Builder = ({ cvData, setCvData, onBack }) => {
     <div className="max-w-7xl mx-auto px-4 py-6 md:py-8">
       <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-ink-900">Finance CV Builder</h1>
-          <p className="text-sm text-ink-600">Build an ATS-friendly CV for finance and accounting roles.</p>
+          <h1 className="text-2xl md:text-3xl font-bold text-ink-900">Digital Marketing & Ecommerce CV Builder</h1>
+          <p className="text-sm text-ink-600">Build an ATS-friendly CV for paid media, ecommerce, CRM, SEO, content, reporting, and agency coordination roles.</p>
           <p className="text-xs text-ink-500 mt-1">
             Product by{' '}
             <a href={BRAND_SITE} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">
@@ -635,14 +925,15 @@ const Builder = ({ cvData, setCvData, onBack }) => {
             </a>
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button className="btn-secondary rounded-lg px-4 py-2 font-semibold" onClick={onBack}>Back To Landing</button>
+          <button className="btn-secondary rounded-lg px-4 py-2 font-semibold" onClick={optimiseForRole}>Optimise for Junior Digital Marketing Manager Role</button>
           <button className="btn-primary rounded-lg px-4 py-2 font-semibold" onClick={downloadPDF}>Download PDF</button>
         </div>
       </div>
 
       <div className="section-shell p-4 md:p-5 mb-5">
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
           {stepNames.map((s, i) => (
             <button
               key={s}
@@ -659,134 +950,41 @@ const Builder = ({ cvData, setCvData, onBack }) => {
         <div className="section-shell p-5 md:p-6">
           {step === 0 && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Personal Details</h2>
+              <h2 className="text-xl font-bold mb-1">Personal Information</h2>
+              <p className="text-sm text-ink-600 mb-4">Position the CV for digital marketing, ecommerce, paid media, CRM, or growth support roles.</p>
               <FormInput label="Full Name" value={cvData.personal.name} onChange={(v) => updatePersonal('name', v)} placeholder="Your full name" />
+              <FormInput label="Professional Title" value={cvData.personal.title} onChange={(v) => updatePersonal('title', v)} placeholder="Junior Digital Marketing Manager" helper="Examples: Digital Marketing & Ecommerce Assistant, Ecommerce Marketing Coordinator, Paid Media & CRM Marketing Assistant." />
+              <div className="flex flex-wrap gap-2 mb-4">
+                {supportedRoles.slice(0, 4).map((role) => (
+                  <TagButton key={role} active={cvData.personal.title === role} onClick={() => updatePersonal('title', role)}>{role}</TagButton>
+                ))}
+              </div>
               <FormInput label="Email" value={cvData.personal.email} onChange={(v) => updatePersonal('email', v)} placeholder="name@email.com" type="email" />
-              <FormInput label="Phone" value={cvData.personal.phone} onChange={(v) => updatePersonal('phone', v)} placeholder="+27 00 000 0000" />
+              <FormInput label="Phone Number" value={cvData.personal.phone} onChange={(v) => updatePersonal('phone', v)} placeholder="+27 00 000 0000" />
               <FormInput label="Location" value={cvData.personal.location} onChange={(v) => updatePersonal('location', v)} placeholder="Johannesburg, Gauteng" />
-              <FormInput label="LinkedIn" value={cvData.personal.linkedin} onChange={(v) => updatePersonal('linkedin', v)} placeholder="linkedin.com/in/username" />
+              <FormInput label="LinkedIn URL" value={cvData.personal.linkedin} onChange={(v) => updatePersonal('linkedin', v)} placeholder="linkedin.com/in/username" />
+              <FormInput label="Portfolio URL" value={cvData.personal.portfolio} onChange={(v) => updatePersonal('portfolio', v)} placeholder="portfolio.com/campaign-work" />
+              <FormInput label="Website or Digital Portfolio Link" value={cvData.personal.website} onChange={(v) => updatePersonal('website', v)} placeholder="Optional website, campaign deck, or online portfolio" />
 
-              <div className="mb-4">
-                <label className="block text-sm font-semibold text-ink-700 mb-1.5">Target Role</label>
-                <select className="input-field" value={cvData.personal.targetRole} onChange={(e) => updatePersonal('targetRole', e.target.value)}>
-                  {supportedRoles.map((role) => <option key={role} value={role}>{role}</option>)}
-                </select>
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                <label className="block text-sm font-semibold text-ink-700">Professional Summary</label>
+                <button type="button" className="text-sm text-brand-700 font-semibold" onClick={() => updatePersonal('summary', generateMarketingSummary(cvData.personal.title))}>
+                  Generate Marketing Summary
+                </button>
               </div>
-
-              <div>
-                <div className="flex justify-between items-center mb-1.5">
-                  <label className="block text-sm font-semibold text-ink-700">Professional Summary</label>
-                  <button
-                    type="button"
-                    className="text-sm text-brand-700 font-semibold"
-                    onClick={() => updatePersonal('summary', generateFinanceSummary(cvData.personal.targetRole))}
-                  >
-                    Generate Finance Summary
-                  </button>
-                </div>
-                <textarea
-                  rows="4"
-                  className="input-field"
-                  value={cvData.personal.summary}
-                  onChange={(e) => updatePersonal('summary', e.target.value)}
-                  placeholder="Add a concise summary aligned to your finance target role."
-                />
-              </div>
-            </div>
-          )}
-
-          {step === 1 && (
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold">Experience</h2>
-                <button className="btn-secondary rounded-lg px-3 py-2 text-sm font-semibold" onClick={addExperience}>Add Role</button>
-              </div>
-
-              {cvData.experience.length === 0 ? (
-                <p className="text-sm text-ink-600 border border-line rounded-lg p-3 bg-panel">No experience entries yet. Add your first role to begin.</p>
-              ) : cvData.experience.map((exp, idx) => (
-                <div key={idx} className="border border-line rounded-xl p-4 mb-4 bg-panel">
-                  <div className="flex justify-between items-start gap-2 mb-3">
-                    <h3 className="font-semibold text-ink-900">Role {idx + 1}</h3>
-                    <button className="text-sm text-red-700" onClick={() => removeExperience(idx)}>Remove</button>
-                  </div>
-                  <FormInput label="Company" value={exp.company} onChange={(v) => updateExperience(idx, { ...exp, company: v })} placeholder="Company name" />
-                  <FormInput label="Role Title" value={exp.role} onChange={(v) => updateExperience(idx, { ...exp, role: v })} placeholder="e.g., Accounts Payable Clerk" />
-                  <div className="grid grid-cols-2 gap-3">
-                    <FormInput label="Start Date" value={exp.startDate} onChange={(v) => updateExperience(idx, { ...exp, startDate: v })} placeholder="Jan 2024" />
-                    <FormInput label="End Date" value={exp.endDate} onChange={(v) => updateExperience(idx, { ...exp, endDate: v })} placeholder="Present" />
-                  </div>
-
-                  <div className="mb-2 flex justify-between items-center">
-                    <label className="block text-sm font-semibold text-ink-700">Achievement Bullets</label>
-                    <button className="text-sm text-brand-700 font-semibold" onClick={() => addFinanceSuggestions(idx)}>Insert Suggested Bullets</button>
-                  </div>
-                  {exp.bullets.map((bullet, bi) => (
-                    <div key={bi} className="flex gap-2 mb-2">
-                      <textarea
-                        className="input-field"
-                        rows="2"
-                        value={bullet}
-                        onChange={(e) => {
-                          const updated = [...exp.bullets];
-                          updated[bi] = e.target.value;
-                          updateExperience(idx, { ...exp, bullets: updated });
-                        }}
-                        placeholder="Describe responsibilities and outcomes clearly."
-                      />
-                      <button
-                        className="text-red-700 text-sm"
-                        onClick={() => {
-                          const updated = exp.bullets.filter((_, i) => i !== bi);
-                          updateExperience(idx, { ...exp, bullets: updated.length ? updated : [''] });
-                        }}
-                      >Remove</button>
-                    </div>
-                  ))}
-                  <button
-                    className="text-sm text-brand-700 font-semibold"
-                    onClick={() => updateExperience(idx, { ...exp, bullets: [...exp.bullets, ''] })}
-                  >
-                    Add Bullet
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {step === 2 && (
-            <div>
-              <h2 className="text-xl font-bold mb-4">Skills And Keywords</h2>
-              <SkillCategory
-                title="Accounting Skills"
-                skills={cvData.skills.accounting}
-                onAddSkill={(skill) => addSkill('accounting', skill)}
-                onRemoveSkill={(skill) => removeSkill('accounting', skill)}
+              <textarea
+                rows="5"
+                className="input-field"
+                value={cvData.personal.summary}
+                onChange={(e) => updatePersonal('summary', e.target.value)}
+                placeholder="Example: Digital marketing and ecommerce professional with experience supporting paid media campaigns, online store updates, CRM campaigns, content coordination, and performance reporting. Skilled in Google Ads, Meta Ads, SEO, email marketing, Canva, and campaign analytics."
               />
-              <SkillCategory
-                title="Tools And Systems"
-                skills={cvData.skills.systems}
-                onAddSkill={(skill) => addSkill('systems', skill)}
-                onRemoveSkill={(skill) => removeSkill('systems', skill)}
-              />
-              <SkillCategory
-                title="Compliance And Controls"
-                skills={cvData.skills.compliance}
-                onAddSkill={(skill) => addSkill('compliance', skill)}
-                onRemoveSkill={(skill) => removeSkill('compliance', skill)}
-              />
-
-              <div className="border border-line rounded-lg p-3 bg-panel mt-4">
-                <p className="text-sm font-semibold text-ink-900 mb-2">Suggested Keywords</p>
-                <div className="flex flex-wrap gap-2">
-                  {financeKeywords.slice(0, 12).map((kw) => (
-                    <button
-                      key={kw}
-                      type="button"
-                      className="text-xs px-2 py-1 rounded-full bg-brand-100"
-                      onClick={() => addSkill('accounting', kw)}
-                    >
-                      {kw}
+              <div className="mt-3">
+                <p className="text-sm font-semibold text-ink-900 mb-2">Quick Summary Suggestions</p>
+                <div className="grid gap-2">
+                  {summarySuggestions.map((suggestion) => (
+                    <button key={suggestion} type="button" className="text-left text-sm border border-line rounded-lg p-3 bg-panel hover:bg-brand-50" onClick={() => updatePersonal('summary', suggestion)}>
+                      {suggestion}
                     </button>
                   ))}
                 </div>
@@ -794,24 +992,108 @@ const Builder = ({ cvData, setCvData, onBack }) => {
             </div>
           )}
 
-          {step === 3 && (
+          {step === 1 && (
             <div>
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold">Education</h2>
-                <button className="btn-secondary rounded-lg px-3 py-2 text-sm font-semibold" onClick={addEducation}>Add Education</button>
+              <h2 className="text-xl font-bold mb-1">Key Skills</h2>
+              <p className="text-sm text-ink-600 mb-4">Select digital marketing and ecommerce skills, then add any custom strengths that fit your experience.</p>
+              <div className="grid gap-4">
+                {Object.entries(skillGroups).map(([key, group]) => (
+                  <SkillCategory
+                    key={key}
+                    categoryKey={key}
+                    group={group}
+                    selected={cvData.skills[key] || []}
+                    onToggle={toggleSkill}
+                    onAddCustom={addCustomSkill}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div>
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
+                <div>
+                  <h2 className="text-xl font-bold">Work Experience</h2>
+                  <p className="text-sm text-ink-600">Use campaign, ecommerce, CRM, SEO, content, and reporting wording.</p>
+                </div>
+                <button className="btn-secondary rounded-lg px-3 py-2 text-sm font-semibold" onClick={() => setCvData((prev) => ({ ...prev, experience: [...prev.experience, createEmptyExperience()] }))}>Add Role</button>
               </div>
 
-              {cvData.education.length === 0 ? (
-                <p className="text-sm text-ink-600 border border-line rounded-lg p-3 bg-panel">No education entries added yet.</p>
-              ) : cvData.education.map((edu, idx) => (
+              {cvData.experience.length === 0 ? (
+                <p className="text-sm text-ink-600 border border-line rounded-lg p-3 bg-panel">No experience entries yet. Add a role, internship, freelance project, volunteer role, or campaign support experience.</p>
+              ) : cvData.experience.map((exp, idx) => (
                 <div key={idx} className="border border-line rounded-xl p-4 mb-4 bg-panel">
                   <div className="flex justify-between items-start gap-2 mb-3">
-                    <h3 className="font-semibold text-ink-900">Education {idx + 1}</h3>
-                    <button className="text-sm text-red-700" onClick={() => removeEducation(idx)}>Remove</button>
+                    <h3 className="font-semibold text-ink-900">Role {idx + 1}</h3>
+                    <button className="text-sm text-red-700" onClick={() => removeArrayItem('experience', idx)}>Remove</button>
                   </div>
-                  <FormInput label="Qualification" value={edu.qualification} onChange={(v) => updateEducation(idx, { ...edu, qualification: v })} placeholder="e.g., Diploma in Financial Accounting" />
-                  <FormInput label="Institution" value={edu.institution} onChange={(v) => updateEducation(idx, { ...edu, institution: v })} placeholder="Institution name" />
-                  <FormInput label="Year" value={edu.year} onChange={(v) => updateEducation(idx, { ...edu, year: v })} placeholder="2025" />
+                  <FormInput label="Job Title" value={exp.jobTitle} onChange={(v) => updateArrayItem('experience', idx, { ...exp, jobTitle: v })} placeholder="e.g., Digital Marketing Assistant" />
+                  <FormInput label="Company Name" value={exp.company} onChange={(v) => updateArrayItem('experience', idx, { ...exp, company: v })} placeholder="Company name" />
+                  <FormInput label="Location" value={exp.location} onChange={(v) => updateArrayItem('experience', idx, { ...exp, location: v })} placeholder="Cape Town, South Africa" />
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <FormInput label="Start Date" value={exp.startDate} onChange={(v) => updateArrayItem('experience', idx, { ...exp, startDate: v })} placeholder="Jan 2024" />
+                    <FormInput label="End Date" value={exp.endDate} onChange={(v) => updateArrayItem('experience', idx, { ...exp, endDate: v })} placeholder="Dec 2025" />
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-sm font-semibold text-ink-700 mb-4">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(exp.current)}
+                      onChange={(e) => updateArrayItem('experience', idx, { ...exp, current: e.target.checked, endDate: e.target.checked ? '' : exp.endDate })}
+                    />
+                    Current Role
+                  </label>
+                  <ListEditor
+                    label="Role Description / Achievements"
+                    items={exp.description || ['']}
+                    onChange={(description) => updateArrayItem('experience', idx, { ...exp, description })}
+                    placeholder="Describe campaign execution, ecommerce updates, reporting, CRM, SEO, creative support, or agency coordination."
+                    suggestions={experienceSuggestions}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {step === 3 && (
+            <div>
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
+                <div>
+                  <h2 className="text-xl font-bold">Projects / Campaigns</h2>
+                  <p className="text-sm text-ink-600">Add marketing projects, campaign examples, reports, ecommerce launches, or portfolio work.</p>
+                </div>
+                <button className="btn-secondary rounded-lg px-3 py-2 text-sm font-semibold" onClick={() => setCvData((prev) => ({ ...prev, projects: [...prev.projects, createEmptyProject()] }))}>Add Project</button>
+              </div>
+              <div className="border border-line rounded-lg p-3 bg-panel mb-4">
+                <p className="text-sm font-semibold text-ink-900 mb-2">Suggested Project Examples</p>
+                <div className="flex flex-wrap gap-2">
+                  {projectSuggestions.map((item) => (
+                    <span key={item} className="text-xs px-2 py-1 rounded-full bg-white border border-line">{item}</span>
+                  ))}
+                </div>
+              </div>
+              {cvData.projects.length === 0 ? (
+                <p className="text-sm text-ink-600 border border-line rounded-lg p-3 bg-panel">No projects added yet. Add one campaign or marketing example to strengthen your CV.</p>
+              ) : cvData.projects.map((project, idx) => (
+                <div key={idx} className="border border-line rounded-xl p-4 mb-4 bg-panel">
+                  <div className="flex justify-between items-start gap-2 mb-3">
+                    <h3 className="font-semibold text-ink-900">Project {idx + 1}</h3>
+                    <button className="text-sm text-red-700" onClick={() => removeArrayItem('projects', idx)}>Remove</button>
+                  </div>
+                  <FormInput label="Project / Campaign Name" value={project.name} onChange={(v) => updateArrayItem('projects', idx, { ...project, name: v })} placeholder="Ecommerce product launch campaign" />
+                  <FormInput label="Platform Used" value={project.platform} onChange={(v) => updateArrayItem('projects', idx, { ...project, platform: v })} placeholder="Meta Ads, Google Ads, Shopify, Klaviyo" />
+                  <TextArea label="Objective" value={project.objective} onChange={(v) => updateArrayItem('projects', idx, { ...project, objective: v })} rows="3" placeholder="Increase traffic, engagement, product visibility, conversions, or customer retention." />
+                  <ListEditor
+                    label="Actions Taken"
+                    items={project.actions || ['']}
+                    onChange={(actions) => updateArrayItem('projects', idx, { ...project, actions })}
+                    placeholder="Explain what you planned, created, analysed, coordinated, or optimised."
+                    suggestions={projectBulletSuggestions}
+                    buttonLabel="Insert Campaign Bullets"
+                  />
+                  <TextArea label="Results / Outcome" value={project.results} onChange={(v) => updateArrayItem('projects', idx, { ...project, results: v })} rows="3" placeholder="Mention traffic, CTR, engagement, conversions, reporting insight, or recommendation if available." />
+                  <FormInput label="Tools Used" value={project.tools} onChange={(v) => updateArrayItem('projects', idx, { ...project, tools: v })} placeholder="Canva, Google Analytics, Meta Ads Manager, Shopify" />
                 </div>
               ))}
             </div>
@@ -819,7 +1101,103 @@ const Builder = ({ cvData, setCvData, onBack }) => {
 
           {step === 4 && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Review And Optimize</h2>
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
+                <div>
+                  <h2 className="text-xl font-bold">Education & Certifications</h2>
+                  <p className="text-sm text-ink-600">Add qualifications, relevant modules, short courses, and marketing certifications.</p>
+                </div>
+                <button className="btn-secondary rounded-lg px-3 py-2 text-sm font-semibold" onClick={() => setCvData((prev) => ({ ...prev, education: [...prev.education, createEmptyEducation()] }))}>Add Education</button>
+              </div>
+              {cvData.education.length === 0 ? (
+                <p className="text-sm text-ink-600 border border-line rounded-lg p-3 bg-panel mb-4">No education entries added yet.</p>
+              ) : cvData.education.map((edu, idx) => (
+                <div key={idx} className="border border-line rounded-xl p-4 mb-4 bg-panel">
+                  <div className="flex justify-between items-start gap-2 mb-3">
+                    <h3 className="font-semibold text-ink-900">Education {idx + 1}</h3>
+                    <button className="text-sm text-red-700" onClick={() => removeArrayItem('education', idx)}>Remove</button>
+                  </div>
+                  <FormInput label="Qualification" value={edu.qualification} onChange={(v) => updateArrayItem('education', idx, { ...edu, qualification: v })} placeholder="Digital Marketing Certificate" />
+                  <FormInput label="Institution" value={edu.institution} onChange={(v) => updateArrayItem('education', idx, { ...edu, institution: v })} placeholder="Institution name" />
+                  <FormInput label="Year Completed" value={edu.year} onChange={(v) => updateArrayItem('education', idx, { ...edu, year: v })} placeholder="2025" />
+                  <FormInput label="Relevant Courses / Modules" value={edu.courses} onChange={(v) => updateArrayItem('education', idx, { ...edu, courses: v })} placeholder="Digital Marketing, Ecommerce, SEO, Data Analytics" />
+                  <div className="flex flex-wrap gap-2">
+                    {courseExamples.map((course) => (
+                      <TagButton key={course} active={(edu.courses || '').includes(course)} onClick={() => updateArrayItem('education', idx, { ...edu, courses: uniqueList([...(edu.courses || '').split(',').map((s) => s.trim()).filter(Boolean), course]).join(', ') })}>{course}</TagButton>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="border border-line rounded-xl p-4 bg-panel">
+                <SimpleTagEditor
+                  title="Certifications"
+                  items={cvData.certifications}
+                  suggestions={certificationSuggestions}
+                  onChange={(certifications) => setCvData((prev) => ({ ...prev, certifications }))}
+                  placeholder="Add a certification"
+                />
+              </div>
+            </div>
+          )}
+
+          {step === 5 && (
+            <div>
+              <h2 className="text-xl font-bold mb-1">Tools, Platforms & References</h2>
+              <p className="text-sm text-ink-600 mb-4">Highlight the platforms you can use for campaign execution, reporting, CRM, ecommerce, and creative support.</p>
+              <div className="border border-line rounded-xl p-4 bg-panel mb-4">
+                <SimpleTagEditor
+                  title="Tools & Platforms"
+                  items={cvData.tools}
+                  suggestions={toolSuggestions}
+                  onChange={(tools) => setCvData((prev) => ({ ...prev, tools }))}
+                  placeholder="Add a tool or platform"
+                />
+              </div>
+              <div className="border border-line rounded-xl p-4 bg-panel">
+                <h3 className="font-semibold text-ink-900 mb-2">References</h3>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <TagButton active={cvData.references.mode === 'request'} onClick={() => setCvData((prev) => ({ ...prev, references: { ...prev.references, mode: 'request' } }))}>Available on request</TagButton>
+                  <TagButton active={cvData.references.mode === 'details'} onClick={() => setCvData((prev) => ({ ...prev, references: { ...prev.references, mode: 'details', entries: prev.references.entries.length ? prev.references.entries : [createEmptyReference()] } }))}>Add reference details</TagButton>
+                </div>
+                {cvData.references.mode === 'details' && (
+                  <div>
+                    <button className="btn-secondary rounded-lg px-3 py-2 text-sm font-semibold mb-4" onClick={() => setCvData((prev) => ({ ...prev, references: { ...prev.references, entries: [...prev.references.entries, createEmptyReference()] } }))}>Add Reference</button>
+                    {cvData.references.entries.map((ref, idx) => (
+                      <div key={idx} className="border border-line rounded-lg p-3 bg-white mb-3">
+                        <div className="flex justify-between items-start gap-2 mb-2">
+                          <h4 className="font-semibold text-ink-900">Reference {idx + 1}</h4>
+                          <button className="text-sm text-red-700" onClick={() => setCvData((prev) => ({ ...prev, references: { ...prev.references, entries: prev.references.entries.filter((_, i) => i !== idx) } }))}>Remove</button>
+                        </div>
+                        <FormInput label="Name" value={ref.name} onChange={(v) => {
+                          const entries = [...cvData.references.entries];
+                          entries[idx] = { ...ref, name: v };
+                          setCvData((prev) => ({ ...prev, references: { ...prev.references, entries } }));
+                        }} placeholder="Reference name" />
+                        <FormInput label="Position" value={ref.position} onChange={(v) => {
+                          const entries = [...cvData.references.entries];
+                          entries[idx] = { ...ref, position: v };
+                          setCvData((prev) => ({ ...prev, references: { ...prev.references, entries } }));
+                        }} placeholder="Manager / Lecturer / Client" />
+                        <FormInput label="Company" value={ref.company} onChange={(v) => {
+                          const entries = [...cvData.references.entries];
+                          entries[idx] = { ...ref, company: v };
+                          setCvData((prev) => ({ ...prev, references: { ...prev.references, entries } }));
+                        }} placeholder="Company name" />
+                        <FormInput label="Contact Details" value={ref.contact} onChange={(v) => {
+                          const entries = [...cvData.references.entries];
+                          entries[idx] = { ...ref, contact: v };
+                          setCvData((prev) => ({ ...prev, references: { ...prev.references, entries } }));
+                        }} placeholder="Email or phone number" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {step === 6 && (
+            <div>
+              <h2 className="text-xl font-bold mb-4">Review And Optimise</h2>
               <div className="border border-line rounded-lg p-4 bg-panel mb-4">
                 <p className="text-sm font-semibold text-ink-900 mb-1">ATS Keyword Coverage</p>
                 <p className="text-3xl font-bold text-brand-700">{keywordStatus.score}%</p>
@@ -827,28 +1205,44 @@ const Builder = ({ cvData, setCvData, onBack }) => {
               </div>
 
               <div className="border border-line rounded-lg p-4 bg-white mb-4">
-                <h3 className="font-semibold text-ink-900 mb-2">South African CV Guidance</h3>
+                <h3 className="font-semibold text-ink-900 mb-2">Recommended Keywords for This Role</h3>
+                <div className="flex flex-wrap gap-2">
+                  {recommendedKeywords.map((kw) => (
+                    <span key={kw} className={`text-xs px-2 py-1 rounded-full border ${keywordStatus.matched.includes(kw) ? 'bg-brand-100 border-brand-100 text-ink-900' : 'bg-white border-line text-ink-700'}`}>
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border border-line rounded-lg p-4 bg-white mb-4">
+                <h3 className="font-semibold text-ink-900 mb-2">Role Optimisation Focus</h3>
                 <ul className="text-sm text-ink-700 space-y-1">
-                  <li>• Keep wording formal, concise, and role-relevant.</li>
-                  <li>• Prioritize reconciliations, reporting support, AP/AR, and month-end tasks.</li>
-                  <li>• Use measurable outcomes when supported by real experience.</li>
+                  <li>• Digital campaign management across Google Ads and Meta Ads.</li>
+                  <li>• Ecommerce growth through product launches, promotions, website updates, and conversion optimisation.</li>
+                  <li>• CRM and automation support across email, WhatsApp, A/B testing, segmentation, and retention flows.</li>
+                  <li>• SEO, SGE, content proofreading, visual asset coordination, marketplace support, and agency collaboration.</li>
+                  <li>• Reporting on website traffic, campaign performance, customer behaviour, conversions, and ROI.</li>
                 </ul>
               </div>
 
-              <button className="btn-primary rounded-lg px-4 py-2 font-semibold" onClick={downloadPDF}>Download CV PDF</button>
+              <div className="flex flex-wrap gap-2">
+                <button className="btn-secondary rounded-lg px-4 py-2 font-semibold" onClick={optimiseForRole}>Optimise for Junior Digital Marketing Manager Role</button>
+                <button className="btn-primary rounded-lg px-4 py-2 font-semibold" onClick={downloadPDF}>Download CV PDF</button>
+              </div>
             </div>
           )}
 
           <div className="flex justify-between mt-6">
             <button
-              className="btn-secondary rounded-lg px-4 py-2 font-semibold"
+              className="btn-secondary rounded-lg px-4 py-2 font-semibold disabled:opacity-50"
               disabled={step === 0}
               onClick={() => setStep((s) => Math.max(0, s - 1))}
             >
               Previous
             </button>
             <button
-              className="btn-primary rounded-lg px-4 py-2 font-semibold"
+              className="btn-primary rounded-lg px-4 py-2 font-semibold disabled:opacity-50"
               disabled={step === stepNames.length - 1}
               onClick={() => setStep((s) => Math.min(stepNames.length - 1, s + 1))}
             >
@@ -857,7 +1251,7 @@ const Builder = ({ cvData, setCvData, onBack }) => {
           </div>
         </div>
 
-        <div className="section-shell p-4">
+        <div className="section-shell p-4 lg:sticky lg:top-4 self-start">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-semibold text-ink-900">Live CV Preview</h3>
             <span className="text-xs text-ink-500">A4 format</span>
@@ -872,28 +1266,47 @@ const Builder = ({ cvData, setCvData, onBack }) => {
 
       <div style={{ position: 'fixed', left: '-99999px', top: 0, width: '190mm', background: '#fff' }} aria-hidden="true">
         <div id="cv-print-area" style={{ width: '190mm', minHeight: '270mm', background: '#fff' }}>
-          <CVPreview data={cvData} isPreview={false} />
+          <CVPreview data={cvData} />
         </div>
       </div>
     </div>
   );
 };
 
+function hydrateCvData(parsed) {
+  return {
+    ...defaultCvData,
+    ...parsed,
+    personal: { ...defaultCvData.personal, ...(parsed.personal || {}) },
+    skills: { ...defaultCvData.skills, ...(parsed.skills || {}) },
+    experience: Array.isArray(parsed.experience) ? parsed.experience.map((exp) => ({
+      ...createEmptyExperience(),
+      ...exp,
+      jobTitle: exp.jobTitle || exp.role || '',
+      description: Array.isArray(exp.description) ? exp.description : (Array.isArray(exp.bullets) ? exp.bullets : [''])
+    })) : defaultCvData.experience,
+    education: Array.isArray(parsed.education) ? parsed.education.map((edu) => ({ ...createEmptyEducation(), ...edu })) : defaultCvData.education,
+    certifications: Array.isArray(parsed.certifications) ? parsed.certifications : defaultCvData.certifications,
+    projects: Array.isArray(parsed.projects) ? parsed.projects.map((project) => ({ ...createEmptyProject(), ...project })) : defaultCvData.projects,
+    tools: Array.isArray(parsed.tools) ? parsed.tools : defaultCvData.tools,
+    references: { ...defaultCvData.references, ...(parsed.references || {}) }
+  };
+}
+
 function App() {
   const [view, setView] = useState('landing');
+  const [hasStoredDraft, setHasStoredDraft] = useState(() => {
+    try {
+      return Boolean(localStorage.getItem(STORAGE_KEY));
+    } catch {
+      return false;
+    }
+  });
   const [cvData, setCvData] = useState(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultCvData;
-      const parsed = JSON.parse(raw);
-      return {
-        ...defaultCvData,
-        ...parsed,
-        personal: { ...defaultCvData.personal, ...(parsed.personal || {}) },
-        skills: { ...defaultCvData.skills, ...(parsed.skills || {}) },
-        experience: Array.isArray(parsed.experience) ? parsed.experience : [],
-        education: Array.isArray(parsed.education) ? parsed.education : []
-      };
+      return hydrateCvData(JSON.parse(raw));
     } catch {
       return defaultCvData;
     }
@@ -905,30 +1318,22 @@ function App() {
     } catch {}
   }, [cvData]);
 
-  const hasSavedProgress = Boolean(
-    cvData.personal.name.trim() ||
-    cvData.personal.email.trim() ||
-    cvData.personal.phone.trim() ||
-    cvData.personal.location.trim() ||
-    cvData.personal.linkedin.trim() ||
-    cvData.personal.summary.trim() ||
-    cvData.experience.length > 0 ||
-    cvData.education.length > 0 ||
-    cvData.skills.accounting.length > 0 ||
-    cvData.skills.systems.length > 0 ||
-    cvData.skills.compliance.length > 0
-  );
-
   const handleStartNew = () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {}
     setCvData(defaultCvData);
+    setHasStoredDraft(true);
+    setView('builder');
+  };
+
+  const handleStart = () => {
+    setHasStoredDraft(true);
     setView('builder');
   };
 
   return view === 'landing'
-    ? <LandingPage onStart={() => setView('builder')} hasSavedProgress={hasSavedProgress} onStartNew={handleStartNew} />
+    ? <LandingPage onStart={handleStart} hasSavedProgress={hasStoredDraft} onStartNew={handleStartNew} />
     : <Builder cvData={cvData} setCvData={setCvData} onBack={() => setView('landing')} />;
 }
 

@@ -4,75 +4,69 @@ const path = require('path');
 (async () => {
     const browser = await chromium.launch();
     const page = await browser.newPage();
-    
-    // Collect console errors
     const errors = [];
+
     page.on('console', msg => {
         if (msg.type() === 'error') {
             errors.push(msg.text());
         }
     });
-    
+
     page.on('pageerror', err => {
         errors.push(err.message);
     });
-    
+
     try {
-        // Load the page
         const filePath = path.join(__dirname, 'index.html');
         await page.goto(`file://${filePath}`, { waitUntil: 'networkidle' });
-        
-        // Wait for content to load
         await page.waitForTimeout(2000);
-        
-        // Check if main elements are present
+
         const title = await page.title();
         console.log('Page title:', title);
-        
-        // Check for landing page content
-        const heroText = await page.textContent('body');
-        if (heroText.includes('Build a Developer CV That Gets You Hired')) {
-            console.log('✓ Landing page hero text found');
+
+        const body = await page.textContent('body');
+        if (!body.includes('Digital Marketing & Ecommerce CV Builder')) {
+            throw new Error('Landing page marketing positioning was not found.');
         }
-        
-        // Check for CTA button
-        const ctaButton = await page.locator('button:has-text("Create My CV")');
-        if (await ctaButton.isVisible()) {
-            console.log('✓ CTA button found and visible');
-        }
-        
-        // Click the CTA button to test navigation
+        console.log('✓ Landing page marketing positioning found');
+
+        const ctaButton = page.locator('button').filter({ hasText: /Build Your Marketing CV|Continue CV/ }).first();
+        await ctaButton.waitFor({ state: 'visible' });
+        console.log('✓ CTA button found and visible');
+
         await ctaButton.click();
         await page.waitForTimeout(1000);
-        
-        // Check if builder interface loaded
+
         const builderContent = await page.textContent('body');
-        if (builderContent.includes('Personal Information')) {
-            console.log('✓ Builder interface loaded successfully');
+        if (!builderContent.includes('Personal Information')) {
+            throw new Error('Builder interface did not load.');
         }
-        
-        // Check for form fields
-        const nameInput = await page.locator('input[placeholder*="Name"]');
-        if (await nameInput.isVisible()) {
-            console.log('✓ Form inputs are working');
-        }
-        
-        // Test filling in form data
-        await page.fill('input[placeholder="Kabelo Molopyane"]', 'Kabelo Molopyane');
-        await page.fill('input[placeholder="kabelo@example.com"]', 'kabelo@example.com');
-        await page.fill('input[placeholder="+27 81 234 5678"]', '+27 81 234 5678');
+        console.log('✓ Builder interface loaded successfully');
+
+        await page.fill('input[placeholder="Your full name"]', 'Seapei Candidate');
+        await page.fill('input[placeholder="name@email.com"]', 'seapei@example.com');
+        await page.fill('input[placeholder="+27 00 000 0000"]', '+27 81 234 5678');
         console.log('✓ Form data entry working');
-        
-        // Report errors
+
+        const optimiseButton = page.locator('button:has-text("Optimise for Junior Digital Marketing Manager Role")').first();
+        await optimiseButton.click();
+        await page.waitForTimeout(500);
+        console.log('✓ Role optimisation button working');
+
+        const previewText = await page.locator('text=Professional Summary').first().textContent();
+        if (!previewText) {
+            throw new Error('CV preview was not rendered.');
+        }
+        console.log('✓ CV preview rendered');
+
         if (errors.length > 0) {
             console.log('\n⚠ Console errors detected:');
             errors.forEach(err => console.log('  -', err));
         } else {
             console.log('✓ No console errors detected');
         }
-        
-        console.log('\n✅ All tests passed successfully!');
-        
+
+        console.log('\n✅ Smoke test completed successfully.');
     } catch (error) {
         console.error('Test failed:', error.message);
         process.exit(1);
