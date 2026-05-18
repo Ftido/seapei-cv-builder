@@ -56,16 +56,21 @@
         .btn-secondary:hover { background: #f3f8f6; }
         .input-field { width: 100%; border: 1px solid #c9d8d1; border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.95rem; background: #fff; }
         .input-field:focus { outline: none; border-color: #166a54; box-shadow: 0 0 0 3px rgba(22, 106, 84, 0.15); }
-        .cv-print { background: #ffffff; color: #111827; }
-        .cv-section { break-inside: avoid-page; page-break-inside: avoid; }
+        .cv-print { background: #ffffff; color: #111827; overflow-wrap: break-word; word-break: normal; hyphens: none; }
+        .cv-section { break-inside: auto; page-break-inside: auto; }
         .cv-entry { break-inside: avoid-page; page-break-inside: avoid; }
-        .cv-bullet { break-inside: avoid; page-break-inside: avoid; }
-        p, li, h1, h2, h3 { break-inside: avoid-page; page-break-inside: avoid; }
-        p, li { orphans: 3; widows: 3; }
+        .cv-bullet { display: block; break-inside: avoid; page-break-inside: avoid; }
+        .cv-print p, .cv-print li { line-height: 1.45; orphans: 3; widows: 3; break-inside: avoid; page-break-inside: avoid; }
+        .cv-print h1, .cv-print h2, .cv-print h3 { break-after: avoid; page-break-after: avoid; }
+        #cv-print-area .p-6 { padding: 0 0 4mm 0 !important; }
+        #cv-print-area .mb-4 { margin-bottom: 4mm !important; }
+        #cv-print-area .mb-3 { margin-bottom: 3mm !important; }
+        #cv-print-area .mt-2 { margin-top: 2mm !important; }
+        #cv-print-area .mt-1 { margin-top: 1mm !important; }
         @media print {
             body * { visibility: hidden; }
             #cv-print-area, #cv-print-area * { visibility: visible; }
-            #cv-print-area { position: absolute; left: 0; top: 0; width: 210mm; }
+            #cv-print-area { position: absolute; left: 25.4mm; top: 25.4mm; width: 159.2mm; }
         }
     </style>
 </head>
@@ -899,14 +904,21 @@ const Builder = ({ cvData, setCvData, onBack }) => {
   const downloadPDF = () => {
     const element = document.getElementById('cv-print-area');
     const opts = {
+      // Microsoft Word default page setup on A4: 1 inch / 25.4mm margins.
       margin: [25.4, 25.4, 25.4, 25.4],
       filename: `${cvData.personal.name || 'Digital-Marketing-CV'}.pdf`,
-      image: { type: 'jpeg', quality: 0.92 },
-      html2canvas: { scale: 1.25, useCORS: true },
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        letterRendering: true,
+        scrollX: 0,
+        scrollY: 0
+      },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
       pagebreak: {
-        mode: ['avoid-all', 'css', 'legacy'],
-        avoid: ['.cv-section', '.cv-entry', '.cv-bullet', 'p', 'li', 'h1', 'h2', 'h3']
+        mode: ['css', 'legacy'],
+        avoid: ['.cv-entry', '.cv-bullet', '.cv-print p', '.cv-print li', '.cv-print h1', '.cv-print h2', '.cv-print h3']
       }
     };
     html2pdf().set(opts).from(element).save();
@@ -1264,8 +1276,8 @@ const Builder = ({ cvData, setCvData, onBack }) => {
         </div>
       </div>
 
-      <div style={{ position: 'fixed', left: '-99999px', top: 0, width: '190mm', background: '#fff' }} aria-hidden="true">
-        <div id="cv-print-area" style={{ width: '190mm', minHeight: '270mm', background: '#fff' }}>
+      <div style={{ position: 'fixed', left: '-99999px', top: 0, width: '159.2mm', background: '#fff' }} aria-hidden="true">
+        <div id="cv-print-area" style={{ width: '159.2mm', minHeight: '246.2mm', background: '#fff' }}>
           <CVPreview data={cvData} />
         </div>
       </div>
